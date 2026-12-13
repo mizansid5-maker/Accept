@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ilma ke liye</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,400&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14213d;--card:#1d2d52;--fg:#eef1f8;--soft:#aab6d3;--gold:#f2c14e;color-scheme:dark}
+body{overflow-x:hidden;margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 Nunito,system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:3.5rem 20px 4rem}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.25;text-wrap:balance}
+h1{font-size:2.6rem;margin:0 0 1rem;color:var(--gold)}
+h2{font-size:1.45rem;margin:3rem 0 1rem}
+details{background:var(--card);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:.8rem}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6rem 0 0;color:var(--soft)}
+.ch{display:flex;flex-wrap:wrap;gap:.7rem}
+button{font:700 1rem Nunito,sans-serif;padding:.75rem 1.1rem;border-radius:99px;border:2px solid var(--gold);background:none;color:var(--fg);cursor:pointer}
+button:focus-visible,button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
+#r{min-height:4rem;margin-top:1rem;color:var(--gold);font-family:Fraunces,serif;font-style:italic}
+#cover{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;text-align:center}
+#env{width:min(260px,75vw);height:auto}
+#flap{transform-origin:130px 20px;transition:transform .8s}
+.open #flap{transform:scaleY(-1)}
+#letter{animation:up 1s both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 15%,#fff7,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#f2c14e99,transparent),radial-gradient(1px 1px at 40% 80%,#fff6,transparent);background-size:240px 320px}
+.big{font:italic 400 1.5rem/1.5 Fraunces,Georgia,serif;text-align:center;margin:3rem 0;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+body{background:radial-gradient(120% 60% at 50% 0,#33305f,#14213d 60%) fixed #14213d}
+h1{font-size:clamp(2.2rem,7vw,3.4rem)}
+#letter h1{text-align:center;margin-bottom:1.5rem}
+#letter h2{text-align:center;margin-top:3.5rem}
+#letter h2::before{content:"";display:block;width:48px;height:2px;background:var(--gold);margin:0 auto 1.2rem}
+details,.card{background:#ffffff0f;border:1px solid #ffffff1f;border-radius:18px;padding:1.1rem 1.3rem}
+.card{margin:0}
+#env{filter:drop-shadow(0 18px 30px #0008)}
+.ch{justify-content:center}
+.ch button{flex:1 1 13rem;min-height:3.2rem;transition:transform .2s,background .2s}
+.ch button:hover{transform:translateY(-2px)}
+#open{background:var(--gold);color:var(--bg);padding:.9rem 2.2rem}
+#r{text-align:center}
+@media(min-width:800px){main{max-width:42rem}body{font-size:19px}}
+h3{font:500 1.2rem Fraunces,serif;color:var(--gold);margin:0 0 .4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.path{list-style:none;margin:0;padding:0 0 0 1.6rem;border-left:2px solid #f2c14e66}
+.path li{position:relative;margin-bottom:1.8rem}
+.path li::before{content:"";position:absolute;left:calc(-1.6rem - 8px);top:.55rem;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.ring{display:block;width:150px;margin:4rem auto 0;filter:drop-shadow(0 0 22px #f2c14e88)}
+.petal{position:fixed;top:-20px;width:11px;height:15px;border-radius:80% 0 80% 0;background:#ef8fa8;opacity:.6;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(420deg)}}
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.petal{display:none}}
+/* pink theme */
+:root{--bg:#fff0f5;--fg:#4a1630;--soft:#85485f;--gold:#c2185b;color-scheme:light}
+body{background:radial-gradient(120% 60% at 50% 0,#ffc9dc,#fff0f5 60%) fixed #fff0f5}
+.stars{display:none}
+details,.card{background:#fff;border-color:#f6bcd1}
+.path{border-color:#c2185b55}
+.flip{background:none;border:0;padding:0;perspective:800px;cursor:pointer;color:var(--fg);font:1rem/1.5 Nunito,sans-serif}
+.in3{display:grid;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.face{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.4rem;min-height:9rem;padding:1rem;border-radius:18px;background:#fff;border:1px solid #f6bcd1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face b{font:500 1.35rem Fraunces,serif;color:var(--gold)}
+.back{background:#c2185b;color:#fff;transform:rotateY(180deg)}
+.flip[aria-pressed=true] .in3{transform:rotateY(180deg)}
+.flip:focus-visible{outline:3px solid var(--gold);border-radius:18px;background:none}
+.flip[aria-pressed=true]{background:none}
+#open{color:#fff}
+#ringbtn{display:flex;flex-direction:column;align-items:center;margin:4rem auto 0;background:none;border:0;cursor:pointer;color:var(--soft);font:1rem Nunito,sans-serif;width:min(260px,80%)}
+#ringbtn:focus-visible{background:none;color:var(--soft);outline:3px solid var(--gold);border-radius:18px}
+#ringbtn svg{width:100%;height:auto}
+.band{transform:translateY(-100px);transition:transform 1.1s cubic-bezier(.3,1.3,.6,1)}
+.hand,.band,.heart{transform-origin:110px 120px}
+.hand,.band{transition:transform 1.1s,opacity .6s}
+.heart{opacity:0;transform:scale(.2);transition:opacity .5s,transform .8s cubic-bezier(.3,1.5,.6,1)}
+.worn .band{transform:none}
+.done .hand,.done .band{opacity:0}
+.done .heart{opacity:1;transform:none;animation:beat 1.4s 1s infinite}
+@keyframes beat{15%{transform:scale(1.08)}30%{transform:none}}
+.last{font-size:clamp(1.8rem,7vw,2.6rem)}
+#ringbtn{position:relative;isolation:isolate}
+#ringbtn::before{content:"";position:absolute;z-index:-1;top:-8%;width:115%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#e7548033 0 10deg,transparent 0 30deg);-webkit-mask:radial-gradient(#000 20%,transparent 68%);mask:radial-gradient(#000 20%,transparent 68%);animation:spin 18s linear infinite}
+#ringbtn svg{animation:float 3s ease-in-out infinite;overflow:visible}
+.band path{animation:glint 1.2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes glint{50%{filter:brightness(1.3) drop-shadow(0 0 8px #e75480)}}
+.spark{position:fixed;z-index:20;pointer-events:none;color:#e75480;font-style:normal;animation:burst 1.4s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(1.6) rotate(40deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.spark{display:none}}
+.map{display:block;width:100%;max-width:26rem;margin:auto;background:#fff;border:1px solid #f6bcd1;border-radius:24px}
+.road{fill:none;stroke:#ffd0e0;stroke-width:18;stroke-linecap:round}
+.dash{fill:none;stroke:#c2185b;stroke-width:3;stroke-dasharray:8 10;animation:go 1.2s linear infinite}
+@keyframes go{to{stroke-dashoffset:-18}}
+.stop circle{fill:#c2185b;stroke:#fff;stroke-width:5}
+.stop text{text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:5;fill:var(--fg);font:14px Nunito,sans-serif}
+.stop .num{fill:#fff;stroke:none;font-weight:700;font-size:18px}
+.stop .t{font:600 19px Fraunces,serif;fill:var(--gold)}
+.js .map .stop{opacity:0;transition:opacity .6s var(--d)}.js .map.in .stop{opacity:1}
+.go{fill:#e75480;font-size:30px;stroke:#fff;stroke-width:3;paint-order:stroke;dominant-baseline:middle}
+@media (prefers-reduced-motion:reduce){.go{display:none}}
+@media(max-width:480px){body{font-size:17px}main{padding:2.5rem 16px 3rem}#letter h1{font-size:2.1rem}#letter h2{margin-top:2.8rem}.face{min-height:7.5rem}.big{font-size:1.35rem}.last{font-size:1.8rem}}
+button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{overflow-x:hidden}
+</style></head><body><div class="stars"></div><main>
+<div id="cover"><h1>Ilma,<br>aapke liye ek khat</h1>
+<svg id="env" viewBox="0 0 260 170" aria-hidden="true"><rect x="10" y="20" width="240" height="140" rx="10" fill="#fff"/><path d="M10 160L130 80L250 160" fill="none" stroke="#aab6d3" stroke-width="2"/><path id="flap" d="M10 22L130 105L250 22Z" fill="#e75480"/></svg>
+<button id="open">Khat kholo</button></div>
+<div id="letter" hidden>
+<h1>Ilma, aapka darr jayaz hai.</h1>
+<p>Aapne mana kiya, aur maine suna. Yeh page aapse zabardasti haan karwane ke liye nahi hai. Bas ek baar apni baat theek se kehna chahta hoon. Faisla aapka hai.</p>
+
+<h2>Jo darr aapne bataye</h2>
+<details><summary>"Kahin aap aage chal kar dhoka de dein?"</summary>
+<p>Sirf lafzon se main yeh saabit nahi kar sakta. Bharosa waqt aur harkaton se banta hai. Main jaldi nahi maangunga. Aap dekhiye ki jo kehta hoon woh karta hoon ya nahi.</p></details>
+<details><summary>"Kahin cheezein kharab na ho jayein?"</summary>
+<p>Ho sakta hai kabhi mushkil aaye. Main perfect hone ka wada nahi karta. Itna kehta hoon ki baat chhupaunga nahi, gussa aaye tab bhi izzat se bolunga, aur galti hui to maanunga.</p></details>
+
+<p class="big">Mujhe jaldi wali haan nahi chahiye.<br>Mujhe woh haan chahiye jismein aapko darr na lage.</p>
+
+<h2>Main kaisa saathi banna chahta hoon</h2>
+<div class="grid">
+<button class="flip rv" aria-pressed="false"><span class="in3"><span class="face"><b>Sachcha</b><small>palat kar dekhiye</small></span><span class="face back">Baat chhupane ke bajaye saaf bataunga.</span></span></button>
+<button class="flip rv" aria-pressed="false"><span class="in3"><span class="face"><b>Izzat dene wala</b><small>palat kar dekhiye</small></span><span class="face back">Gusse mein bhi aapki izzat kam nahi hogi.</span></span></button>
+<button class="flip rv" aria-pressed="false"><span class="in3"><span class="face"><b>Sunne wala</b><small>palat kar dekhiye</small></span><span class="face back">Aapke darr ko mazaak nahi samjhunga.</span></span></button>
+<button class="flip rv" aria-pressed="false"><span class="in3"><span class="face"><b>Saath dene wala</b><small>palat kar dekhiye</small></span><span class="face back">Aapke sapne rukne nahi dunga.</span></span></button>
+</div>
+
+<h2>Yahan se shaadi tak ka safar</h2>
+<svg class="map rv" viewBox="0 0 360 720" role="img" aria-label="Safar: baat, bharosa, gharwale, rishta, shaadi">
+<path class="road" d="M90 70C90 150 270 130 270 210S90 270 90 350S270 410 270 490S90 550 90 630"/><path class="dash" d="M90 70C90 150 270 130 270 210S90 270 90 350S270 410 270 490S90 550 90 630"/><g class="stop" style="--d:0.0s"><circle cx="90" cy="70" r="24"/><text class="num" x="90" y="76">1</text><text class="t" x="90" y="118">Aaj yahan se</text><text class="s" x="90" y="138">Khul kar baat</text></g><g class="stop" style="--d:0.7s"><circle cx="270" cy="210" r="24"/><text class="num" x="270" y="216">2</text><text class="t" x="270" y="258">Bharosa</text><text class="s" x="270" y="278">Jitna waqt chahiye</text></g><g class="stop" style="--d:1.4s"><circle cx="90" cy="350" r="24"/><text class="num" x="90" y="356">3</text><text class="t" x="90" y="398">Gharwale</text><text class="s" x="90" y="418">Izzat ke saath</text></g><g class="stop" style="--d:2.0999999999999996s"><circle cx="270" cy="490" r="24"/><text class="num" x="270" y="496">4</text><text class="t" x="270" y="538">Rishta</text><text class="s" x="270" y="558">Dono ki haan se</text></g><g class="stop" style="--d:2.8s"><circle cx="90" cy="630" r="24"/><text class="num" x="90" y="636">♥</text><text class="t" x="90" y="678">Shaadi</text><text class="s" x="90" y="698">Naya safar saath</text></g>
+<text class="go" text-anchor="middle">&#10084;<animateMotion dur="9s" repeatCount="indefinite" path="M90 70C90 150 270 130 270 210S90 270 90 350S270 410 270 490S90 550 90 630"/></text></svg>
+
+<h2>Ek chhoti si guzarish</h2>
+<p>Turant faisla mat kijiye. Chahein to kuch waqt mujhe dekhiye, sawaal poochhiye, jis par bharosa hai unse salah lijiye. Jo poochhengi, sach bataunga.</p>
+
+<button id="ringbtn" class="rv" aria-label="Angoothi pehnao">
+<svg viewBox="0 0 220 230" aria-hidden="true">
+<g class="hand"><path d="M87 225V52a23 23 0 0 1 46 0V225Z" fill="#f4c7a8"/><path d="M99 46a11 14 0 0 1 22 0v10H99Z" fill="#e75480"/></g>
+<g class="band"><rect x="83" y="122" width="54" height="13" rx="6" fill="#d99a2b"/><path d="M98 116L104 106H116L122 116L110 131Z" fill="#ffc1d9" stroke="#c2185b" stroke-width="2"/></g>
+<g class="heart"><path d="M110 205C20 145 5 95 30 62C55 32 95 40 110 72C125 40 165 32 190 62C215 95 200 145 110 205Z" fill="#c2185b"/><text x="110" y="122" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="46" fill="#fff">Ilma</text></g>
+</svg><small id="hint">angoothi ko chhuiye</small></button>
+<p class="big rv">Bharosa karke dekhiye,<br>you will love every single moment.</p>
+<p class="big last rv">Meri life mein<br>aapse achhi ladki nahi aayegi.</p>
+</div></main>
+<script>
+
+document.getElementById('open').onclick=e=>{e.target.disabled=true;const c=document.getElementById('cover');c.classList.add('open');setTimeout(()=>{c.hidden=true;document.getElementById('letter').hidden=false;scrollTo(0,0)},900)}
+
+for(let i=0;i<16;i++){const d=document.createElement('i');d.className='petal';d.style.left=Math.random()*95+'%';d.style.animationDuration=9+Math.random()*9+'s';d.style.animationDelay=-Math.random()*15+'s';document.body.append(d)}
+if('IntersectionObserver'in window){document.documentElement.classList.add('js');const o=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.15});document.querySelectorAll('.rv').forEach(n=>o.observe(n))}
+;
+document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.setAttribute('aria-pressed',f.getAttribute('aria-pressed')!=='true'))
+;
+const rb=document.getElementById('ringbtn');rb.onclick=()=>{if(rb.classList.contains('worn')){rb.classList.remove('worn','done');document.getElementById('hint').textContent='angoothi ko chhuiye';return}
+rb.classList.add('worn');document.getElementById('hint').textContent='';setTimeout(()=>{if(!rb.classList.contains('worn'))return;rb.classList.add('done');burst()},1800)}
+;
+function burst(){const r=rb.getBoundingClientRect();for(let i=0;i<30;i++){const d=document.createElement('i'),a=i/30*6.283,q=90+Math.random()*90;d.className='spark';d.textContent=i%3?'\u2665':'\u2726';d.style.left=r.left+r.width/2+'px';d.style.top=r.top+r.height/2+'px';d.style.setProperty('--x',Math.cos(a)*q+'px');d.style.setProperty('--y',Math.sin(a)*q+'px');document.body.append(d);setTimeout(()=>d.remove(),1500)}}
+</script></body></html>
